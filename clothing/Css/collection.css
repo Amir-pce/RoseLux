@@ -1,0 +1,550 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --font-main: "Vazirmatn", sans-serif;
+
+  --black: #111111; /* پایه برند */
+  --white: #ffffff;
+  --gold: #c9a24d; /* طلایی لوگو */
+  --gray-dark: #2a2a2a;
+  --gray-light: #ededed;
+  --beige: #f5f1ec; /* مناسب سیسمونی */
+}
+
+* {
+  font-family: var(--font-main);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  text-transform: capitalize;
+  transition: all 0.2s linear;
+  transition-timing-function: ease;
+}
+body {
+  font-family: var(--font-main);
+  text-align: right;
+  color: var(--black);
+  background-color: var(--white);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+h1 {
+  font-size: 34px;
+}
+h2 {
+  font-size: 26px;
+}
+h3 {
+  font-size: 20px;
+}
+
+.btn-primary {
+  background-color: var(--black);
+  color: var(--white);
+  padding: 12px 30px;
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold);
+  color: var(--black);
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.gold-line {
+  width: 60px;
+  height: 2px;
+  background-color: var(--gold);
+  transform: skewX(-20deg); /* الهام از خط مورب لوگو */
+}
+.Choob {
+  color: var(--gold);
+  position: relative;
+  top: 35.8%;
+  left: -22.4%;
+}
+/* Header */
+.lux-header {
+  position: relative;
+  background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #2a1a0a 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+/*loader*/
+.lux-loader {
+  position: fixed;
+  inset: 0;
+  background: #0b0b0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.lux-loader img {
+  width: 120px;
+  animation: draw 12.5s ease forwards;
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 10;
+    opacity: 1;
+  }
+}
+
+/* Container */
+.lux-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 22px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.lux-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.rl-editorial {
+  width: 90px;
+  stroke: #d4af37;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  fill: none;
+  position: relative;
+  top: 10px;
+}
+
+.rl-editorial path {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: editorialDraw 2.8s cubic-bezier(0.6, 0.05, 0.2, 1) forwards;
+}
+
+.rl-editorial path:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+@keyframes editorialDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.logo-name {
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: #fff;
+  opacity: 0.85;
+}
+
+/* Navigation */
+.nav-list {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-item {
+  position: relative;
+}
+.nav-item a {
+  color: #fff;
+}
+.lux-nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.lux-nav > .nav-item > a {
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 8px 0;
+  position: relative;
+}
+
+/* خط طلایی زیر آیتم */
+.lux-nav .nav-item > a {
+  position: relative;
+}
+
+.lux-nav .nav-item > a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  transform: scaleX(0) skewX(-12deg);
+  transition: transform 0.35s ease;
+}
+
+.lux-nav .nav-item:hover > a::after {
+  transform: scaleX(1) skewX(-12deg);
+}
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: 140%;
+  right: 0;
+  background: #fff;
+  min-width: 180px;
+  padding: 14px 0;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 100;
+  list-style: none;
+}
+
+.has-dropdown:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: #222;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.dropdown a:hover {
+  background: rgba(212, 175, 55, 0.08);
+  color: #000;
+}
+.dropdown li {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.35s ease;
+}
+
+.nav-item.has-dropdown:hover .dropdown li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-item.has-dropdown:hover .dropdown li:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.nav-item.has-dropdown:hover .dropdown li:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.nav-item.has-dropdown:hover .dropdown li:nth-child(3) {
+  transition-delay: 0.15s;
+}
+.nav-item.has-dropdown:hover .dropdown li:nth-child(4) {
+  transition-delay: 0.2s;
+}
+.has-mega {
+  position: relative;
+}
+
+.mega-menu {
+  position: absolute;
+  top: 120%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 700px;
+  background: #fff;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 24px;
+  padding: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+
+.has-mega:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mega-col h4 {
+  color: var(--gold-soft);
+  margin-bottom: 12px;
+}
+
+.mega-col a {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.mega-col.highlight {
+  border-left: 1px solid rgba(212, 175, 55, 0.3);
+  padding-left: 20px;
+}
+
+.mega-col.highlight span {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  color: var(--gold-soft);
+}
+
+/* Golden diagonal */
+.gold-diagonal {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    #d4af37 50%,
+    transparent 60%
+  );
+}
+/* Enhanced luxury glow effect */
+.hero-overlay h1::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: linear-gradient(
+    45deg,
+    rgba(212, 175, 55, 0.1) 0%,
+    transparent 50%,
+    rgba(212, 175, 55, 0.1) 100%
+  );
+  filter: blur(20px);
+  z-index: -1;
+  transform: translateZ(-20px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-overlay:hover h1::before {
+  opacity: 1;
+}
+.menu-toggle {
+  display: none;
+}
+
+/* ===== NAV EXTRA ===== */
+.nav-extra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Search */
+.nav-search {
+  position: relative;
+}
+
+.nav-search input {
+  width: 160px;
+  padding: 6px 34px 6px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 13px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+}
+
+/* Theme */
+.theme-toggle {
+  background: none;
+  color: var(--gold);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Cart */
+.nav-cart {
+  position: relative;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--gold);
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #d4af37;
+  color: #111;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* Instagram */
+.nav-instagram {
+  color: var(--gold);
+  transition: transform 0.3s ease;
+}
+.nav-instagram:hover {
+  transform: scale(1.15);
+}
+body.light {
+  background: #f5f5f5;
+  color: #111;
+}
+
+body.light .lux-header {
+  background: #fff;
+}
+
+body.light .nav-item a,
+body.light .logo-name {
+  color: #111;
+}
+
+body.light .nav-search input {
+  background: #eee;
+  color: #111;
+}
+
+/* ================= MOBILE HEADER ================= */
+@media (max-width: 992px) {
+  .lux-container {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 26px;
+    background: none;
+    border: none;
+    color: var(--gold);
+    cursor: pointer;
+  }
+
+  /* منوی اصلی */
+  .lux-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 260px;
+    background: #0b0b0b;
+    border-radius: 14px;
+    padding: 16px;
+    display: none;
+    z-index: 999;
+  }
+
+  .lux-nav.show {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav-item a {
+    display: block;
+    padding: 12px 0;
+    color: #fff;
+  }
+
+  /* Dropdown موبایل */
+  .dropdown,
+  .mega-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    display: none;
+    background: transparent;
+    box-shadow: none;
+    padding: 8px 0 8px 12px;
+    border-right: 2px solid var(--gold);
+    margin-top: 6px;
+  }
+
+  .nav-item.active > .dropdown,
+  .nav-item.active > .mega-menu {
+    display: block;
+  }
+
+  /* غیر فعال کردن hover دسکتاپ */
+  .has-dropdown:hover .dropdown,
+  .has-mega:hover .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .mega-menu {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .mega-col.highlight {
+    border: none;
+    padding: 0;
+  }
+  .nav-extra {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  .nav-search input {
+    width: 100%;
+  }
+
+  .nav-instagram {
+    margin-top: 12px;
+  }
+}

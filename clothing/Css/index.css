@@ -1,0 +1,479 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --font-main: "Vazirmatn", sans-serif;
+
+  --black: #111111; /* پایه برند */
+  --white: #ffffff;
+  --gold: #c9a24d; /* طلایی لوگو */
+  --gray-dark: #2a2a2a;
+  --gray-light: #ededed;
+  --beige: #f5f1ec; /* مناسب سیسمونی */
+}
+
+* {
+  font-family: var(--font-main);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  text-transform: capitalize;
+  transition: all 0.2s linear;
+  transition-timing-function: ease;
+}
+body {
+  font-family: var(--font-main);
+  text-align: right;
+  color: var(--black);
+  background-color: var(--white);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.logo-hanger {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-60%) rotate(-8deg);
+  top: -18px;
+  color: var(--gold);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+}
+[dir="rtl"].logo-hanger {
+  left: auto;
+  top: 41%;
+  right: 79%;
+  transform: translateX(60%) rotate(8deg);
+}
+@media (max-width: 520px) {
+  .logo-rose {
+    font-size: 1.1rem;
+  }
+  .logo-hanger {
+    width: 16px;
+    height: 16px;
+    top: -16px;
+  }
+}
+h1 {
+  font-size: 34px;
+}
+h2 {
+  font-size: 26px;
+}
+h3 {
+  font-size: 20px;
+}
+
+.btn-primary {
+  background-color: var(--black);
+  color: var(--white);
+  padding: 12px 30px;
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold);
+  color: var(--black);
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.gold-line {
+  width: 60px;
+  height: 2px;
+  background-color: var(--gold);
+  transform: skewX(-20deg); /* الهام از خط مورب لوگو */
+}
+/* Header */
+.lux-header {
+  position: relative;
+  background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #2a1a0a 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+/*loader*/
+.lux-loader {
+  position: fixed;
+  inset: 0;
+  background: #0b0b0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.lux-loader img {
+  width: 120px;
+  animation: draw 12.5s ease forwards;
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 10;
+    opacity: 1;
+  }
+}
+
+/* Container */
+.lux-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 22px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.lux-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.logo-rl {
+  font-size: 34px;
+  font-weight: 600;
+  color: #d4af37;
+}
+
+.logo-name {
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: #fff;
+  opacity: 0.85;
+}
+
+/* Navigation */
+.nav-list {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-item {
+  position: relative;
+}
+.nav-item a {
+  color: #fff;
+}
+.lux-nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.lux-nav > .nav-item > a {
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 8px 0;
+  position: relative;
+}
+
+/* خط طلایی زیر آیتم */
+.lux-nav .nav-item > a {
+  position: relative;
+}
+
+.lux-nav .nav-item > a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  transform: scaleX(0) skewX(-12deg);
+  transition: transform 0.35s ease;
+}
+
+.lux-nav .nav-item:hover > a::after {
+  transform: scaleX(1) skewX(-12deg);
+}
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: 140%;
+  right: 0;
+  background: #fff;
+  min-width: 180px;
+  padding: 14px 0;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 100;
+  list-style: none;
+}
+
+.has-dropdown:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: #222;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.dropdown a:hover {
+  background: rgba(212, 175, 55, 0.08);
+  color: #000;
+}
+.dropdown li {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.35s ease;
+}
+
+.nav-item.has-dropdown:hover .dropdown li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-item.has-dropdown:hover .dropdown li:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.nav-item.has-dropdown:hover .dropdown li:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.nav-item.has-dropdown:hover .dropdown li:nth-child(3) {
+  transition-delay: 0.15s;
+}
+.nav-item.has-dropdown:hover .dropdown li:nth-child(4) {
+  transition-delay: 0.2s;
+}
+.has-mega {
+  position: relative;
+}
+
+.mega-menu {
+  position: absolute;
+  top: 120%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 700px;
+  background: #fff;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 24px;
+  padding: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+
+.has-mega:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mega-col h4 {
+  color: var(--gold-soft);
+  margin-bottom: 12px;
+}
+
+.mega-col a {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.mega-col.highlight {
+  border-left: 1px solid rgba(212, 175, 55, 0.3);
+  padding-left: 20px;
+}
+
+.mega-col.highlight span {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  color: var(--gold-soft);
+}
+
+/* Golden diagonal */
+.gold-diagonal {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    #d4af37 50%,
+    transparent 60%
+  );
+}
+/*Video*/
+.lux-hero {
+  position: relative;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.lux-hero video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.hero-overlay h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 64px;
+  letter-spacing: 2px;
+  color: #f5d77a;
+}
+
+.hero-overlay p {
+  margin-top: 12px;
+  color: #eee;
+  letter-spacing: 1px;
+}
+/*Product card*/
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+  max-width: 1300px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.product-card {
+  background: rgba(10, 10, 10, 0.85);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 16px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(212, 175, 55, 0.25);
+}
+
+.product-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-img img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img img {
+  transform: scale(1.05);
+}
+
+.label-new,
+.label-sale {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--gold);
+  color: #111;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.product-name {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  margin: 12px 0 6px;
+  color: var(--gold-soft);
+}
+
+.product-price {
+  font-size: 16px;
+  color: #eee;
+  margin-bottom: 12px;
+}
+
+.btn-buy {
+  background: var(--gold-soft);
+  color: #111;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.btn-buy:hover {
+  background: var(--gold);
+  transform: scale(1.05);
+}
+
+@media (max-width: 992px) {
+  .nav-list {
+    flex-direction: column;
+  }
+
+  .dropdown {
+    position: static;
+    transform: none;
+    border: none;
+    background: transparent;
+    padding-left: 16px;
+  }
+
+  .nav-item.has-dropdown.active > .dropdown {
+    opacity: 1;
+    visibility: visible;
+  }
+}
