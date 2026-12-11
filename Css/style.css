@@ -1,0 +1,125 @@
+/* ================= HEADER NAV ================= */
+
+.lux-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: transparent;
+  z-index: 1000;
+  transition: background 0.4s ease;
+}
+
+.lux-header.scrolled {
+  background: #000;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  color: #d4af37;
+  background: none;
+  cursor: pointer;
+}
+
+.lux-nav {
+  display: flex;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-item a {
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* Search */
+.nav-search input {
+  background: transparent;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  color: #fff;
+  padding: 4px 6px;
+  width: 120px;
+}
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 140%;
+  background: #000;
+  padding: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.has-dropdown:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mega */
+.mega-menu {
+  position: absolute;
+  top: 140%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  padding: 30px;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.has-mega:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 992px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .lux-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 260px;
+    background: #000;
+    display: none;
+    padding: 20px;
+  }
+
+  .lux-nav.show {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .dropdown,
+  .mega-menu {
+    position: static;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-item.active > .dropdown,
+  .nav-item.active > .mega-menu {
+    display: block;
+  }
+}

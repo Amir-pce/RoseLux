@@ -1,0 +1,531 @@
+/* افکت‌های طلایی و طلوع خورشید */
+.hero-overlay h1::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: linear-gradient(
+    45deg,
+    rgba(212, 175, 55, 0.1) 0%,
+    transparent 50%,
+    rgba(212, 175, 55, 0.1) 100%
+  );
+  filter: blur(20px);
+  z-index: -1;
+  transform: translateZ(-20px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-overlay:hover h1::before {
+  opacity: 1;
+}
+
+/* افکت منحصر به فرد: تاریکی مطلق تا طلوع طلایی */
+.lux-hero {
+  background: #000;
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ماسک نوری که فقط اطراف موس رو نشون میده */
+.light-reveal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(212, 175, 55, 0.15) 0%,
+    rgba(212, 175, 55, 0.08) 30%,
+    rgba(0, 0, 0, 0.95) 60%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.8s ease;
+}
+
+/* افکت طلایی که مثل خورشید از پشت متن میتابه */
+.god-ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1000px;
+  height: 1000px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(212, 175, 55, 0.4) 0%,
+    rgba(212, 175, 55, 0.2) 20%,
+    transparent 50%
+  );
+  transform: translate(-50%, -50%) rotateX(60deg);
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* متن با افکت طلوع خورشید */
+.hero-overlay {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-overlay h1 {
+  font-size: 5rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  margin-bottom: 1rem;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0) 0%,
+    rgba(212, 175, 55, 0.1) 30%,
+    rgba(212, 175, 55, 0.8) 70%,
+    #d4af37 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  transition: background-position 3s ease;
+}
+
+.hero-overlay p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 2s ease 1s;
+}
+
+/* کلاس‌های فعال‌سازی */
+.light-reveal.active {
+  opacity: 1;
+}
+
+.god-ray.active {
+  opacity: 1;
+  animation: godRayPulse 4s ease-in-out infinite;
+}
+
+.hero-overlay h1.sunrise {
+  background-position: 100% 50%;
+}
+
+.hero-overlay p.sunrise {
+  opacity: 0.9;
+  transform: translateY(0);
+}
+
+@keyframes godRayPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) rotateX(60deg) scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) rotateX(60deg) scale(1.1);
+  }
+}
+
+/* تصاویر گوشه‌ای با افکت‌های خاص */
+.corner-images {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.corner-image {
+  position: absolute;
+  width: 200px;
+  height: 280px;
+  opacity: 0;
+  transform: scale(0.8) translateY(20px);
+  transition: all 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 15px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.corner-image.top-right {
+  top: 30px;
+  right: 30px;
+  transform: translateX(100px) scale(0.8) translateY(20px);
+}
+
+.corner-image.top-left {
+  top: 30px;
+  left: 30px;
+  transform: translateX(-100px) scale(0.8) translateY(20px);
+}
+
+.corner-image.bottom-right {
+  bottom: 30px;
+  right: 30px;
+  transform: translateX(100px) scale(0.8) translateY(-20px);
+}
+
+.corner-image.bottom-left {
+  bottom: 30px;
+  left: 30px;
+  transform: translateX(-100px) scale(0.8) translateY(-20px);
+}
+
+.corner-image.bottom-right {
+  bottom: 50px;
+  right: 50px;
+  transform: translateX(100px) scale(0.8);
+}
+
+.corner-image.bottom-left {
+  bottom: 50px;
+  left: 50px;
+  transform: translateX(-100px) scale(0.8);
+}
+
+/* محتوای تصویر - کارت‌های مانکن با لباس */
+.corner-image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: sepia(0.1) brightness(0.95) contrast(1.2) saturate(1.1);
+  transition: all 1s ease;
+  border-radius: 15px;
+}
+
+/* تصاویر مختلف برای هر گوشه - کارت‌های مانکن با لباس متنوع */
+.corner-image[data-image="1"]::before {
+  background-image: url("https://images.unsplash.com/photo-1515562141207-7a369fb96084?w=300&h=400&fit=crop");
+  /* کودک با لباس رنگارنگ و شاد */
+}
+
+.corner-image[data-image="2"]::before {
+  background-image: url("https://images.unsplash.com/photo-1551698618-1dfe5d97d8d2?w=300&h=400&fit=crop");
+  /* زن با لباس مجلسی زنانه */
+}
+
+.corner-image[data-image="3"]::before {
+  background-image: url("https://images.unsplash.com/photo-1503341504253-d2b4a1b9b9a7?w=300&h=400&fit=crop");
+  /* مرد با لباس کلاسیک مردانه */
+}
+
+.corner-image[data-image="4"]::before {
+  background-image: url("https://images.unsplash.com/photo-1490725263030-1f7f3d4e4b4d?w=300&h=400&fit=crop");
+  /* انتخاب خاص: لباس سنتی/اسپرت ترکیبی مدرن */
+}
+
+/* تصاویر مختلف برای هر گوشه - کارت‌های مانکن با لباس متنوع */
+.corner-image[data-image="1"]::before {
+  background-image: url("https://images.unsplash.com/photo-1515562141207-7a369fb96084?w=300&h=400&fit=crop");
+  /* کودک با لباس رنگارنگ و شاد */
+}
+
+.corner-image[data-image="2"]::before {
+  background-image: url("https://images.unsplash.com/photo-1551698618-1dfe5d97d8d2?w=300&h=400&fit=crop");
+  /* زن با لباس مجلسی زنانه */
+}
+
+.corner-image[data-image="3"]::before {
+  background-image: url("https://images.unsplash.com/photo-1503341504253-d2b4a1b9b9a7?w=300&h=400&fit=crop");
+  /* مرد با لباس کلاسیک مردانه */
+}
+
+.corner-image[data-image="4"]::before {
+  background-image: url("https://images.unsplash.com/photo-1490725263030-1f7f3d4e4b4d?w=300&h=400&fit=crop");
+  /* انتخاب خاص: لباس سنتی/اسپرت ترکیبی مدرن */
+}
+
+/* لایه‌های افکت */
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(212, 175, 55, 0.3) 0%,
+    rgba(212, 175, 55, 0.1) 50%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.image-glow {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: radial-gradient(
+    circle at center,
+    rgba(212, 175, 55, 0.4) 0%,
+    rgba(212, 175, 55, 0.2) 30%,
+    transparent 60%
+  );
+  filter: blur(15px);
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  z-index: -1;
+}
+
+/* افکت‌های فعال‌سازی بعد از طلوع - ویژه مانکن‌ها */
+.corner-image.show {
+  opacity: 1;
+  transform: translateX(0) scale(1) translateY(0);
+}
+
+.corner-image.show .image-overlay {
+  opacity: 1;
+}
+
+.corner-image.show .image-glow {
+  opacity: 1;
+}
+
+/* افکت هاور ویژه برای مانکن‌ها */
+.corner-image:hover::before {
+  filter: sepia(0) brightness(1.1) contrast(1) saturate(1.3);
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+}
+
+.corner-image:hover .image-glow {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* افکت طلایی خاص برای مانکن‌ها */
+.corner-image::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  background: linear-gradient(
+    45deg,
+    rgba(212, 175, 55, 0.3) 0%,
+    rgba(212, 175, 55, 0.1) 50%,
+    rgba(212, 175, 55, 0.3) 100%
+  );
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+.corner-image.show::after {
+  opacity: 1;
+  animation: goldenRing 3s ease-in-out infinite;
+}
+
+@keyframes goldenRing {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+/* لیبل‌های کارت‌های مانکن */
+.card-label {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.9) 0%,
+    rgba(212, 175, 55, 0.7) 100%
+  );
+  color: #000;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.5s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.corner-image.show .card-label {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.8s;
+}
+.corner-image.show:nth-child(1) {
+  transition-delay: 0.5s;
+}
+
+.corner-image.show:nth-child(2) {
+  transition-delay: 1s;
+}
+
+.corner-image.show:nth-child(3) {
+  transition-delay: 1.5s;
+}
+
+.corner-image.show:nth-child(4) {
+  transition-delay: 2s;
+}
+
+/* افکت‌های خاص برای هر نوع کارت */
+.corner-image[data-image="1"] .card-label {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 182, 193, 0.9) 0%,
+    rgba(255, 105, 180, 0.7) 100%
+  );
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.corner-image[data-image="2"] .card-label {
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.9) 0%,
+    rgba(218, 165, 32, 0.7) 100%
+  );
+  color: #000;
+}
+
+.corner-image[data-image="3"] .card-label {
+  background: linear-gradient(
+    135deg,
+    rgba(70, 130, 180, 0.9) 0%,
+    rgba(100, 149, 237, 0.7) 100%
+  );
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.corner-image[data-image="4"] .card-label {
+  background: linear-gradient(
+    135deg,
+    rgba(138, 43, 226, 0.9) 0%,
+    rgba(147, 112, 219, 0.7) 100%
+  );
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.corner-image.show .image-glow {
+  background: radial-gradient(
+    circle at center,
+    rgba(212, 175, 55, 0.6) 0%,
+    rgba(212, 175, 55, 0.3) 30%,
+    transparent 60%
+  );
+  filter: blur(20px);
+}
+
+/* افکت پالس نهایی */
+@keyframes finalPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(10);
+    opacity: 0;
+  }
+}
+
+/* واکنش‌گرایی برای کارت‌های مانکن */
+@media (max-width: 768px) {
+  .corner-image {
+    width: 150px;
+    height: 210px;
+  }
+
+  .corner-image.top-right {
+    top: 20px;
+    right: 20px;
+  }
+
+  .corner-image.top-left {
+    top: 20px;
+    left: 20px;
+  }
+
+  .corner-image.bottom-right {
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .corner-image.bottom-left {
+    bottom: 20px;
+    left: 20px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .corner-image {
+    width: 120px;
+    height: 168px;
+  }
+
+  .corner-image.top-right {
+    top: 15px;
+    right: 15px;
+  }
+
+  .corner-image.top-left {
+    top: 15px;
+    left: 15px;
+  }
+
+  .corner-image.bottom-right {
+    bottom: 15px;
+    right: 15px;
+  }
+
+  .corner-image.bottom-left {
+    bottom: 15px;
+    left: 15px;
+  }
+}
+
+/* پیام تشویق */
+.exploration-message {
+  pointer-events: none;
+}
